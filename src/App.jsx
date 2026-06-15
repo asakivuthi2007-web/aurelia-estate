@@ -11,6 +11,7 @@ import PressStrip from "./components/sections/PressStrip.jsx";
 import FeaturedProperties from "./components/sections/FeaturedProperties.jsx";
 import WhyChooseUs from "./components/sections/WhyChooseUs.jsx";
 import Categories from "./components/sections/Categories.jsx";
+import ShowcaseBand from "./components/sections/ShowcaseBand.jsx";
 import Agents from "./components/sections/Agents.jsx";
 import Testimonials from "./components/sections/Testimonials.jsx";
 import LeadGeneration from "./components/sections/LeadGeneration.jsx";
@@ -45,6 +46,7 @@ export default function App() {
         <FeaturedProperties filter={filter} setFilter={setFilter} />
         <WhyChooseUs />
         <Categories onSelect={(type) => searchAndScroll({ type, location: "All" })} />
+        <ShowcaseBand />
         <Agents />
         <Testimonials />
         <LeadGeneration />

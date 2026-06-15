@@ -4,6 +4,7 @@ import { waLink } from "../../data/site.js";
 import Container from "../ui/Container.jsx";
 import Reveal from "../ui/Reveal.jsx";
 import SectionHeader, { Accent } from "../ui/SectionHeader.jsx";
+import Tilt3D from "../ui/Tilt3D.jsx";
 
 function WhatsAppGlyph({ className }) {
   return (
@@ -44,19 +45,21 @@ export default function Agents() {
         <div className="mt-16 grid gap-7 sm:grid-cols-2 xl:grid-cols-4">
           {agents.map((a, i) => (
             <Reveal key={a.name} delay={0.08 * i} className="group">
-              <div className="relative aspect-[3/4] overflow-hidden bg-ivory">
-                <img
-                  src={a.image}
-                  alt={a.alt}
-                  loading="lazy"
-                  decoding="async"
-                  className="h-full w-full object-cover grayscale-[35%] transition-all duration-700 ease-luxe group-hover:scale-[1.05] group-hover:grayscale-0"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
-                <p className="absolute bottom-4 left-4 text-[10px] font-medium tracking-[0.25em] text-ivory uppercase opacity-0 transition-all duration-500 group-hover:opacity-100">
-                  {a.record}
-                </p>
-              </div>
+              <Tilt3D max={6} scale={1.01} className="relative aspect-[3/4] overflow-hidden bg-ivory">
+                <div className="absolute inset-0">
+                  <img
+                    src={a.image}
+                    alt={a.alt}
+                    loading="lazy"
+                    decoding="async"
+                    className="h-full w-full object-cover grayscale-[35%] transition-all duration-700 ease-luxe group-hover:scale-[1.05] group-hover:grayscale-0"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/45 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
+                  <p className="absolute bottom-4 left-4 text-[10px] font-medium tracking-[0.25em] text-ivory uppercase opacity-0 transition-all duration-500 group-hover:opacity-100">
+                    {a.record}
+                  </p>
+                </div>
+              </Tilt3D>
 
               <div className="border border-t-0 border-ink/8 p-5">
                 <h3 className="font-display text-xl text-ink">{a.name}</h3>

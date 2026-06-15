@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { ArrowUpRight, MapPin, Phone } from "lucide-react";
 import { site, waLink } from "../../data/site.js";
 import { EASE } from "../../lib/motion.js";
+import Tilt3D from "../ui/Tilt3D.jsx";
 
 const srcSetFor = (url) =>
   [600, 1000, 1400]
@@ -38,34 +39,37 @@ export default function PropertyCard({ property }) {
       className="group flex flex-col"
     >
       {/* Image */}
-      <div
-        data-cursor="view"
+      <Tilt3D
+        max={6}
+        scale={1.01}
         className="relative aspect-[4/3] overflow-hidden transition-shadow duration-500 group-hover:shadow-[0_36px_72px_-32px_rgba(11,18,32,0.45)]"
       >
-        <img
-          src={p.image}
-          srcSet={srcSetFor(p.image)}
-          sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
-          alt={p.alt}
-          loading="lazy"
-          decoding="async"
-          className="h-full w-full object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.08]"
-        />
-        <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/55 via-transparent to-ink-deep/10" />
+        <div data-cursor="view" className="absolute inset-0">
+          <img
+            src={p.image}
+            srcSet={srcSetFor(p.image)}
+            sizes="(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw"
+            alt={p.alt}
+            loading="lazy"
+            decoding="async"
+            className="h-full w-full object-cover transition-transform duration-[1400ms] ease-luxe group-hover:scale-[1.08]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink-deep/55 via-transparent to-ink-deep/10" />
 
-        <Tick position="top-3 left-3 border-t border-l translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
-        <Tick position="top-3 right-3 border-t border-r -translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
-        <Tick position="bottom-3 left-3 border-b border-l translate-x-1 -translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
-        <Tick position="bottom-3 right-3 border-b border-r -translate-x-1 -translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
+          <Tick position="top-3 left-3 border-t border-l translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
+          <Tick position="top-3 right-3 border-t border-r -translate-x-1 translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
+          <Tick position="bottom-3 left-3 border-b border-l translate-x-1 -translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
+          <Tick position="bottom-3 right-3 border-b border-r -translate-x-1 -translate-y-1 group-hover:translate-x-0 group-hover:translate-y-0" />
 
-        <span className="absolute top-4 left-4 bg-ivory/90 px-3.5 py-1.5 text-[9px] font-medium tracking-[0.3em] text-ink uppercase backdrop-blur-sm">
-          {p.badge}
-        </span>
-        <p className="absolute bottom-4 left-4 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.22em] text-ivory/90 uppercase">
-          <MapPin className="size-3.5 text-gold" aria-hidden="true" />
-          {p.area} · {p.city}
-        </p>
-      </div>
+          <span className="absolute top-4 left-4 bg-ivory/90 px-3.5 py-1.5 text-[9px] font-medium tracking-[0.3em] text-ink uppercase backdrop-blur-sm">
+            {p.badge}
+          </span>
+          <p className="absolute bottom-4 left-4 flex items-center gap-1.5 text-[11px] font-medium tracking-[0.22em] text-ivory/90 uppercase">
+            <MapPin className="size-3.5 text-gold" aria-hidden="true" />
+            {p.area} · {p.city}
+          </p>
+        </div>
+      </Tilt3D>
 
       {/* Body */}
       <div className="flex flex-1 flex-col pt-6">

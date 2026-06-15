@@ -1,8 +1,10 @@
 import { useRef, useState } from "react";
 import {
   motion,
+  useMotionValue,
   useReducedMotion,
   useScroll,
+  useSpring,
   useTransform,
 } from "framer-motion";
 import { ChevronDown, Search } from "lucide-react";
@@ -59,6 +61,21 @@ export default function Hero({ onSearch, introDone }) {
   const fgOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
   const fgY = useTransform(scrollYProgress, [0, 1], ["0%", "12%"]);
 
+  // Cursor-reactive depth — background drifts opposite the pointer
+  const mxRaw = useMotionValue(0);
+  const myRaw = useMotionValue(0);
+  const mx = useSpring(mxRaw, { stiffness: 60, damping: 18, mass: 0.6 });
+  const my = useSpring(myRaw, { stiffness: 60, damping: 18, mass: 0.6 });
+  const bgX = useTransform(mx, [-0.5, 0.5], ["18px", "-18px"]);
+  const bgMouseY = useTransform(my, [-0.5, 0.5], ["12px", "-12px"]);
+  const contentX = useTransform(mx, [-0.5, 0.5], ["-7px", "7px"]);
+
+  const onPointerMove = (e) => {
+    if (reduce) return;
+    mxRaw.set(e.clientX / window.innerWidth - 0.5);
+    myRaw.set(e.clientY / window.innerHeight - 0.5);
+  };
+
   const show = (delay, y = 30) => ({
     initial: { opacity: 0, y },
     animate: introDone ? { opacity: 1, y: 0 } : {},
@@ -74,23 +91,26 @@ export default function Hero({ onSearch, introDone }) {
     <section
       ref={sectionRef}
       id="top"
+      onPointerMove={onPointerMove}
       className="relative flex min-h-[100svh] flex-col bg-ink-deep"
     >
-      {/* Backdrop with parallax + slow Ken Burns drift */}
+      {/* Backdrop with scroll parallax, cursor depth + slow Ken Burns drift */}
       <div className="absolute inset-0 overflow-hidden">
         <motion.div
           style={reduce ? {} : { y: bgY }}
-          className="absolute inset-[-12%_0_0_0]"
+          className="absolute inset-[-12%_-4%_0]"
         >
-          <motion.img
-            initial={{ opacity: 0 }}
-            animate={introDone ? { opacity: 1 } : {}}
-            transition={{ duration: 1.6, ease: "easeOut" }}
-            src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2100&q=80"
-            alt="A modern architectural villa glowing at dusk, reflected in its infinity pool"
-            fetchPriority="high"
-            className="h-full w-full object-cover motion-safe:animate-hero-zoom"
-          />
+          <motion.div style={reduce ? {} : { x: bgX, y: bgMouseY }} className="h-full w-full">
+            <motion.img
+              initial={{ opacity: 0 }}
+              animate={introDone ? { opacity: 1 } : {}}
+              transition={{ duration: 1.6, ease: "easeOut" }}
+              src="https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2100&q=80"
+              alt="A modern architectural villa glowing at dusk, reflected in its infinity pool"
+              fetchPriority="high"
+              className="h-full w-full object-cover motion-safe:animate-hero-zoom"
+            />
+          </motion.div>
         </motion.div>
         <div className="absolute inset-0 bg-gradient-to-b from-ink-deep/80 via-ink-deep/40 to-ink-deep" />
         <div className="absolute inset-0 bg-gradient-to-r from-ink-deep/70 via-transparent to-ink-deep/30" />
@@ -99,7 +119,7 @@ export default function Hero({ onSearch, introDone }) {
 
       {/* Content */}
       <motion.div
-        style={reduce ? {} : { opacity: fgOpacity, y: fgY }}
+        style={reduce ? {} : { opacity: fgOpacity, y: fgY, x: contentX }}
         className="relative mx-auto flex w-full max-w-[1320px] flex-1 flex-col justify-center px-5 pt-36 pb-16 sm:px-8 lg:px-12"
       >
         <motion.p
